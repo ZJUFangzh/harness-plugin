@@ -34,12 +34,15 @@ Harness 通过两个层面解决这些问题：
 ### 方式 1: Plugin 安装（推荐）
 
 ```bash
-claude plugins add /path/to/harness-plugin
+claude plugins add github:ZJUFangzh/harness-plugin
 ```
 
 ### 方式 2: 手动复制到 ~/.claude/
 
 ```bash
+git clone https://github.com/ZJUFangzh/harness-plugin.git
+cd harness-plugin
+
 # 复制 agents
 cp -r agents/* ~/.claude/agents/
 
