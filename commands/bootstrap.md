@@ -41,13 +41,24 @@ Create a minimal CLAUDE.md (~50 lines) with:
 
 If CLAUDE.md already exists, do NOT overwrite it. Instead, suggest additions.
 
-## Step 4: Update .gitignore
+## Step 4: Generate VERIFICATION.md (if it doesn't exist)
+
+Scan the project to discover verification tools:
+
+1. Check `package.json` scripts for test/lint/build/dev commands
+2. Look for `Makefile`, `pytest.ini`, `tox.ini`, `.github/workflows/` for CI commands
+3. Detect dev server configuration (port, framework)
+4. Note any existing test directories
+
+Create a `VERIFICATION.md` with discovered info. This file will be updated automatically as Claude learns more about the project during development (Rule 9). Mark anything you're guessing about with `<!-- TODO: verify -->`.
+
+## Step 5: Update .gitignore
 
 Add these lines if not already present:
 ```
 .claude/harness-state.local
 ```
 
-## Step 5: Report
+## Step 6: Report
 
-Tell the user what was created and what needs their review (especially ARCHITECTURE.md TODOs).
+Tell the user what was created and what needs their review (especially ARCHITECTURE.md and VERIFICATION.md TODOs).

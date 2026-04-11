@@ -113,27 +113,26 @@ You: "Alright, thanks"
 Claude: [auto-syncs docs, reports what was updated]
 ```
 
-## 10 Auto-Trigger Rules
+## 9 Auto-Trigger Rules
 
-### Plan-Mode Triggers (Rules 1-5)
+### Plan-Mode Triggers (Rules 1-4)
 
 | # | Trigger | Auto Action |
 |---|---------|-------------|
-| 1 | Session start | Detect if harness exists, suggest bootstrap |
+| 1 | Session start | Silently detect harness state |
 | 2 | Plan approved | Auto-save as exec-plan .md file |
-| 3 | Implementation complete | Auto-evaluate acceptance criteria, generate report |
+| 3 | Implementation complete | Auto-evaluate via independent agent (with fix-and-retry loop) |
 | 4 | Architecture change | Auto-update ARCHITECTURE.md |
-| 5 | Conversation end | Auto-sync all docs |
 
-### Free-Conversation Triggers (Rules 6-10)
+### Free-Conversation Triggers (Rules 5-9)
 
 | # | Trigger | Auto Action |
 |---|---------|-------------|
-| 6 | Feature completed in free chat | Auto-generate retroactive record |
-| 7 | About to edit a file | Auto-check architecture compliance |
+| 5 | Conversation end | Auto-sync all docs |
+| 6 | 3+ files changed in free chat | Auto-generate retroactive record |
+| 7 | About to edit / cross-module import | Check dependency direction against ARCHITECTURE.md |
 | 8 | User corrects approach | Extract as CLAUDE.md rule suggestion |
-| 9 | 3+ files changed | Auto progressive self-check |
-| 10 | Cross-module import | Check if dependency direction is allowed |
+| 9 | Discover verification info | Auto-accumulate to VERIFICATION.md |
 
 ## Manual Commands (Fallback)
 

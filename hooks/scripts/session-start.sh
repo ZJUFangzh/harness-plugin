@@ -34,16 +34,12 @@ if [ -d "$PROJECT_DIR/docs/exec-plans/active" ]; then
 fi
 
 # Build status line
-status_msg=""
-if [ "$has_exec_plans" = true ] || [ "$has_architecture" = true ]; then
-  status_msg="[Harness] Detected:"
-  [ "$has_architecture" = true ] && status_msg="$status_msg ARCHITECTURE.md"
-  [ "$has_exec_plans" = true ] && status_msg="$status_msg exec-plans/"
-  [ "$active_plans" -gt 0 ] && status_msg="$status_msg ($active_plans active plan(s))"
-elif [ "$has_docs" = true ]; then
-  status_msg="[Harness] docs/ exists but no harness structure. Use /bootstrap to initialize."
-else
-  status_msg="[Harness] No harness docs detected. Use /bootstrap to set up."
+status_msg="[Harness] Active."
+if [ "$has_architecture" = true ]; then
+  status_msg="$status_msg ARCHITECTURE.md detected."
+fi
+if [ "$has_exec_plans" = true ] && [ "$active_plans" -gt 0 ]; then
+  status_msg="$status_msg $active_plans active plan(s)."
 fi
 
 # --- Read and inject SKILL.md ---

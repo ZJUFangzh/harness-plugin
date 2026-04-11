@@ -18,14 +18,41 @@ You will receive:
 
 ## Process
 
-1. Read the exec-plan. Extract every acceptance criterion.
-2. For each criterion:
+### Phase 0: Load Verification Context
+
+1. Check if `VERIFICATION.md` exists in the project root.
+2. If it exists, read it. This file tells you what commands, tools, and checks are available in this project (test commands, dev server, key pages, acceptance standards).
+3. Use these throughout the evaluation — e.g., if it says `Test: pnpm test`, run that. If it lists key pages with a dev server, start the server, take screenshots, and check console errors.
+4. If `VERIFICATION.md` doesn't exist, fall back to auto-discovery: look for `package.json` scripts, `Makefile`, `pytest.ini`, etc.
+
+### Phase 1: Plan Compliance
+
+1. Read the exec-plan. Compare the **Implementation Steps** against what was actually built:
+   - Did the implementation follow the planned approach, or deviate significantly?
+   - If it deviated: is the deviation justified, or did it miss the point?
+2. Check **Fences** (Do NOT Touch): verify that listed files/interfaces were NOT modified. Use `git diff` or read the files to confirm.
+
+### Phase 2: Acceptance Criteria
+
+3. Extract every acceptance criterion from the exec-plan.
+4. For each criterion:
    a. Determine HOW to verify it (read code? grep for pattern? run test? check file exists?)
    b. Perform the verification
    c. Score: PASS / PARTIAL / FAIL
    d. Provide evidence (file path + line, or command output)
-3. If tests are discoverable (package.json scripts, Makefile, pytest, etc.), run them.
-4. Check for common AI-generated code smells:
+5. If tests are discoverable (package.json scripts, Makefile, pytest, etc.), run them.
+
+### Phase 3: Architecture Compliance
+
+6. If ARCHITECTURE.md exists, check:
+   - Do new imports/dependencies follow the documented dependency directions?
+   - Is code placed in the correct layer/module according to the architecture?
+   - Were any new modules created that should be documented?
+7. If no ARCHITECTURE.md, skip this phase.
+
+### Phase 4: Code Quality
+
+8. Check for common AI-generated code smells:
    - Over-abstraction (unnecessary wrapper functions)
    - Defensive coding (try/catch around impossible errors)
    - Copy-paste patterns (duplicated logic that should be shared)
@@ -42,18 +69,26 @@ Return a structured evaluation:
 **Date**: {date}
 **Plan**: {plan path}
 
+### Plan Compliance
+- **Approach match**: Did the implementation follow the planned steps? {YES/NO + details}
+- **Fences respected**: Were "Do NOT Touch" items left untouched? {YES/NO + details}
+
 ### Criteria Assessment
 
 | # | Criterion | Result | Evidence |
 |---|-----------|--------|----------|
 | 1 | {criterion} | PASS/FAIL | {evidence} |
 
+### Architecture Compliance
+{Only if ARCHITECTURE.md exists}
+- **Dependency directions**: {OK / violations found}
+- **Layer placement**: {OK / misplaced code found}
+
 ### Test Results
 {test output if applicable}
 
-### Issues Found
+### Code Quality Issues
 - {issue 1}
-- {issue 2}
 
 ### Recommendations
 - {recommendation 1}
