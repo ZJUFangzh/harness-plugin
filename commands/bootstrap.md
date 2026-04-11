@@ -30,16 +30,22 @@ Generate an ARCHITECTURE.md with these sections:
 
 Mark anything you're unsure about with `<!-- TODO: needs human confirmation -->`.
 
-## Step 3: Generate CLAUDE.md (if it doesn't exist)
+## Step 3: Set up CLAUDE.md
 
-Create a minimal CLAUDE.md (~50 lines) with:
+**If CLAUDE.md doesn't exist**, create a minimal one (~50 lines) with:
 - Project name and one-line description
 - Pointer to ARCHITECTURE.md
+- Pointer to VERIFICATION.md
 - Pointer to docs/exec-plans/
 - Key invariants extracted from the code
 - Build/test/lint commands (detected from package.json, Makefile, etc.)
 
-If CLAUDE.md already exists, do NOT overwrite it. Instead, suggest additions.
+**If CLAUDE.md already exists**, check that it contains pointers to the harness docs. If any are missing, append them:
+- `See ARCHITECTURE.md for project structure and dependency rules`
+- `See VERIFICATION.md for test/lint/dev commands and verification guide`
+- `See docs/exec-plans/ for task plans and history`
+
+Do NOT overwrite existing content — only append missing pointers.
 
 ## Step 4: Generate VERIFICATION.md (if it doesn't exist)
 
