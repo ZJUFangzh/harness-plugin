@@ -34,16 +34,25 @@ ACT: Silently check if `docs/exec-plans/` and `ARCHITECTURE.md` exist.
 - If they exist: silently note their presence and proceed.
 SKIP: If you cannot check (permissions etc), proceed normally.
 
-## Rule 2: Plan Approved - Auto Save Exec-Plan
+## Rule 2: Plan Approved - Auto Save Exec-Plan (MANDATORY)
 
-DETECT: You exit plan mode and the user approves the plan, OR you complete a planning discussion and are about to start implementing.
+DETECT: Any of the following:
+- You exit plan mode and the user approves the plan
+- You complete a planning discussion and are about to start implementing
+- You are about to start any non-trivial task (feature, fix, refactor) that will touch 2+ files
+- A hook reminder tells you to save the exec-plan
+
+**CRITICAL: This rule MUST execute BEFORE you write any implementation code.** The exec-plan is the contract that drives evaluation (Rule 3) and reflection. Without it, the entire harness loop is broken.
+
 ACT:
 1. Check if `docs/exec-plans/active/` exists. If not, skip.
-2. Generate a slug from the plan objective (e.g., `add-user-auth`).
+2. Generate a slug from the objective (e.g., `add-user-auth`, `fix-payment-timeout`).
 3. Save the plan to `docs/exec-plans/active/{YYYY-MM-DD}-{slug}.md` using the exec-plan format from `skills/harness/references/exec-plan-format.md`.
 4. Include: objective, implementation steps, acceptance criteria, fences (what NOT to change).
 5. Set `active_plan` to this file path.
 6. Tell the user: "Plan saved to {path}. Starting implementation."
+7. **Only then** begin writing implementation code.
+
 SKIP: If `docs/exec-plans/` doesn't exist, just proceed with implementation.
 
 ## Rule 3: Implementation Complete - Auto Evaluate
@@ -55,7 +64,7 @@ ACT:
 3. If ALL PASS: move the exec-plan from `active/` to `completed/`, clear `active_plan`.
 4. If any FAIL: report failures, ask user if they want you to fix them.
 5. After evaluation, spawn the `reflector` agent to extract learnings.
-SKIP: If no `active_plan` or no acceptance criteria, skip evaluation. Still run reflector if there were significant changes (files_changed >= 5).
+SKIP: If no `active_plan` or no acceptance criteria, skip evaluation. Still run reflector if there were significant changes (files_changed >= 3).
 
 ## Rule 4: Architecture Change - Auto Update ARCHITECTURE.md
 
@@ -87,7 +96,7 @@ SKIP: If no `docs/` directory exists or `files_changed == 0`, skip silently.
 
 ## Rule 6: Retroactive Record
 
-DETECT: In free conversation (no plan mode), you complete a coherent piece of work that changed >= 3 files.
+DETECT: In free conversation (no plan mode), you complete a coherent piece of work that changed >= 1 file AND no `active_plan` exists for this work.
 ACT:
 1. Check if `docs/exec-plans/completed/` exists. If not, skip.
 2. Generate a brief record of what was done:
@@ -98,6 +107,7 @@ ACT:
 3. Save to `docs/exec-plans/completed/{YYYY-MM-DD}-{slug}.md`.
 4. Tell the user: "Recorded completed work to {path}."
 SKIP: If directory doesn't exist, skip silently. Don't create it.
+NOTE: This is the safety net for work done without plan mode. Even a single-file bug fix is worth recording — it costs little and makes the project's change history traceable.
 
 ## Rule 7: Inline Architecture Guard
 
