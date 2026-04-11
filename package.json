@@ -1,5 +1,5 @@
 {
-  "name": "harness-plugin",
+  "name": "harness",
   "version": "0.1.0",
   "description": "Auto-harness plugin for Claude Code: automates Plan-Generate-Evaluate-Reflect workflows during natural conversation",
   "license": "MIT",

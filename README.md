@@ -34,10 +34,19 @@ This plugin embeds harness behaviors into natural conversation, covering all dev
 
 ## Installation
 
-### Option 1: Plugin Install (Recommended)
+### Option 1: Plugin Marketplace (Recommended)
+
+In Claude Code, register the marketplace and install:
 
 ```bash
-claude plugins add github:ZJUFangzh/harness-plugin
+/plugin marketplace add ZJUFangzh/harness-plugin
+/plugin install harness@harness-marketplace
+```
+
+To update:
+
+```bash
+/plugin update harness
 ```
 
 ### Option 2: Manual Copy to ~/.claude/
@@ -55,8 +64,9 @@ cp -r commands/* ~/.claude/commands/
 # Copy skill
 cp -r skills/harness ~/.claude/skills/
 
-# Merge hooks config into ~/.claude/settings.json
-# (requires manual merge of hooks in settings.json)
+# Copy hooks config to ~/.claude/hooks.json
+# (requires manual merge if you have existing hooks)
+cp hooks/hooks.json ~/.claude/hooks.json
 ```
 
 ## Quick Start
@@ -196,7 +206,9 @@ The plugin follows a **graceful degradation** strategy:
 ```
 harness-plugin/
 ├── package.json                 # Package info
-├── settings.json                # Hooks config
+├── .claude-plugin/
+│   ├── plugin.json              # Plugin manifest
+│   └── marketplace.json         # Marketplace definition
 ├── skills/
 │   └── harness/
 │       ├── SKILL.md             # Core: 10 auto-trigger behavioral rules
@@ -214,6 +226,7 @@ harness-plugin/
 │   ├── sync.md                  # /sync manual sync
 │   └── status.md                # /status status view
 ├── hooks/
+│   ├── hooks.json               # Hooks config (plugin format)
 │   └── scripts/
 │       ├── session-start.sh     # Session start detection
 │       ├── post-edit-track.sh   # Edit tracking

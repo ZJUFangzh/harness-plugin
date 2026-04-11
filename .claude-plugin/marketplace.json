@@ -1,0 +1,15 @@
+{
+  "name": "harness-marketplace",
+  "description": "Marketplace for harness plugin",
+  "owner": {
+    "name": "ZJUFangzh"
+  },
+  "plugins": [
+    {
+      "name": "harness",
+      "description": "Auto-harness plugin for Claude Code: automates Plan-Generate-Evaluate-Reflect workflows during natural conversation",
+      "version": "0.1.0",
+      "source": "./"
+    }
+  ]
+}

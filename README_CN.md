@@ -34,10 +34,19 @@ Harness 通过两个层面解决这些问题：
 
 ## 安装
 
-### 方式 1: Plugin 安装（推荐）
+### 方式 1: 插件市场安装（推荐）
+
+在 Claude Code 中，注册市场并安装：
 
 ```bash
-claude plugins add github:ZJUFangzh/harness-plugin
+/plugin marketplace add ZJUFangzh/harness-plugin
+/plugin install harness@harness-marketplace
+```
+
+更新插件：
+
+```bash
+/plugin update harness
 ```
 
 ### 方式 2: 手动复制到 ~/.claude/
@@ -55,8 +64,9 @@ cp -r commands/* ~/.claude/commands/
 # 复制 skill
 cp -r skills/harness ~/.claude/skills/
 
-# 合并 hooks 配置到 ~/.claude/settings.json
-# (需要手动合并 settings.json 中的 hooks 配置)
+# 复制 hooks 配置到 ~/.claude/hooks.json
+# (如果已有 hooks 配置需要手动合并)
+cp hooks/hooks.json ~/.claude/hooks.json
 ```
 
 ## 快速开始
@@ -196,7 +206,9 @@ Agent 自评时倾向于认为自己的代码是正确的。本插件用独立�
 ```
 harness-plugin/
 ├── package.json                 # 包信息
-├── settings.json                # Hooks 配置
+├── .claude-plugin/
+│   ├── plugin.json              # 插件清单
+│   └── marketplace.json         # 市场定义
 ├── skills/
 │   └── harness/
 │       ├── SKILL.md             # 核心：10 条自动触发行为规则
@@ -214,6 +226,7 @@ harness-plugin/
 │   ├── sync.md                  # /sync 手动同步
 │   └── status.md                # /status 状态查看
 ├── hooks/
+│   ├── hooks.json               # Hooks 配置（插件格式）
 │   └── scripts/
 │       ├── session-start.sh     # 会话开始检测
 │       ├── post-edit-track.sh   # 编辑追踪
